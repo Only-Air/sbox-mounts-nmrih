@@ -92,6 +92,8 @@ internal sealed partial class MapLoader : SceneLoader<SourceGameMount>
 		var (surfaces, _, aggregates) = BuildWorldModel( bsp );
 		var world = new GameObject( true, "worldspawn" );
 		world.AddComponent<MapClipRules>();
+		// Runtime-built scenes have no baked navmesh; this rebuilds one when the map scene loads.
+		world.AddComponent<SourceMapNavigation>();
 		var geometry = new GameObject( true, "world" )
 		{
 			Parent = world,
